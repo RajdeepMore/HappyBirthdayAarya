@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aarya ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI,sans-serif;
+background:linear-gradient(to bottom,#020111,#0b1030,#111a4f);
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+#sky{position:fixed;inset:0;z-index:-1;}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 2s infinite alternate;}
+@keyframes twinkle{from{opacity:.2}to{opacity:1;box-shadow:0 0 10px white}}
+.moon{position:absolute;top:50px;right:70px;width:120px;height:120px;border-radius:50%;background:#fff8c9;box-shadow:0 0 40px #fff8c9;}
+#intro{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#countdown{font-size:7rem;color:#ffd166}
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);margin:20px auto;padding:20px;border-radius:20px;max-width:900px}
+.constellation{font-size:4rem;letter-spacing:12px;color:#ffd166;text-shadow:0 0 15px white,0 0 25px #ffd166}
+button{padding:12px 24px;border:none;border-radius:30px;background:#6d7cff;color:white;cursor:pointer}
+.hidden{display:none}
+#typedLetter{white-space:pre-wrap;text-align:left}
+</style>
+</head>
+<body>
+<div id="sky"><div class="moon"></div></div>
+
+<div id="intro">
+<h1>Hey Aarya ❤️</h1>
+<p>Someone special has a surprise for you...</p>
+<div id="countdown">3</div>
+</div>
+
+<div id="main" style="display:none;padding:40px">
+<h1>🌌 Happy Birthday Aarya ❤️</h1>
+<div id="daysCounter"></div>
+
+<div class="glass">
+<h2>✨ Constellation For Aarya ✨</h2>
+<div class="constellation">✦ A A R Y A ✦</div>
+<p>Tonight, the stars spell your name.</p>
+</div>
+
+<div class="glass">
+<h2>💖 100 Reasons I Love You</h2>
+<button onclick="showReason()">Show Reason</button>
+<h3 id="reasonNumber">Reason #1</h3>
+<p id="reasonText">Click the button ❤️</p>
+</div>
+
+<div class="glass">
+<h2>💌 Letter For You</h2>
+<button onclick="showLetter()">Open Letter</button>
+<div id="letter" class="hidden"><p id="typedLetter"></p></div>
+</div>
+</div>
+
+<script>
+for(let i=0;i<300;i++){
+let s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+document.getElementById('sky').appendChild(s);
+}
+
+let c=3;
+let t=setInterval(()=>{
+c--;
+if(c>0){document.getElementById('countdown').textContent=c;}
+else{
+clearInterval(t);
+intro.style.display='none';
+main.style.display='block';
+let start=new Date('2026-05-13');
+let days=Math.floor((new Date()-start)/(1000*60*60*24));
+daysCounter.innerHTML='❤️ '+days+' days since our story began on 13 May 2026 ❤️';
+}
+},1000);
+
+const reasons=Array.from({length:100},(_,i)=>'Reason '+(i+1)+': Because you make my life brighter ❤️');
+let r=0;
+function showReason(){
+reasonNumber.innerText='Reason #'+(r+1);
+reasonText.innerText=reasons[r];
+r=(r+1)%100;
+}
+
+const letter=`Dear Aarya,
+
+Happy Birthday ❤️
+
+Thank you for bringing happiness into my life.
+
+Ever since 13 May 2026, every day has felt brighter.
+
+Thank you for being exactly who you are.
+
+❤️`;
+
+let started=false;
+function showLetter(){
+letter.classList?.remove;
+document.getElementById('letter').classList.remove('hidden');
+if(started)return;
+started=true;
+let i=0;
+let target=document.getElementById('typedLetter');
+let timer=setInterval(()=>{
+target.textContent+=letter.charAt(i++);
+if(i>=letter.length)clearInterval(timer);
+},35);
+}
+</script>
+</body>
+</html>
