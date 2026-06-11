@@ -1,120 +1,1389 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Aarya ❤️</title>
+
+<title>🌌 Happy Birthday Aarya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+
 <style>
-body{
-margin:0;
-font-family:Segoe UI,sans-serif;
-background:linear-gradient(to bottom,#020111,#0b1030,#111a4f);
-color:white;
-overflow-x:hidden;
-text-align:center;
+
+/* ==========================
+   GLOBAL SETTINGS
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
 }
-#sky{position:fixed;inset:0;z-index:-1;}
-.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 2s infinite alternate;}
-@keyframes twinkle{from{opacity:.2}to{opacity:1;box-shadow:0 0 10px white}}
-.moon{position:absolute;top:50px;right:70px;width:120px;height:120px;border-radius:50%;background:#fff8c9;box-shadow:0 0 40px #fff8c9;}
-#intro{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
-#countdown{font-size:7rem;color:#ffd166}
-.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);margin:20px auto;padding:20px;border-radius:20px;max-width:900px}
-.constellation{font-size:4rem;letter-spacing:12px;color:#ffd166;text-shadow:0 0 15px white,0 0 25px #ffd166}
-button{padding:12px 24px;border:none;border-radius:30px;background:#6d7cff;color:white;cursor:pointer}
-.hidden{display:none}
-#typedLetter{white-space:pre-wrap;text-align:left}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:
+    linear-gradient(
+        to bottom,
+        #01010f,
+        #050527,
+        #0b1040,
+        #170a3a
+    );
+
+    color:white;
+    overflow-x:hidden;
+    min-height:100vh;
+
+}
+
+
+/* ==========================
+   SKY BACKGROUND
+========================== */
+
+#sky{
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:-3;
+    overflow:hidden;
+}
+
+
+/* Twinkling stars */
+
+.star{
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 5px white,
+        0 0 15px white;
+
+    animation:
+        twinkle 3s infinite alternate;
+
+}
+
+
+@keyframes twinkle{
+
+    0%{
+        opacity:0.2;
+        transform:scale(0.8);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+
+}
+
+
+/* ==========================
+   MOON
+========================== */
+
+#moon{
+
+    position:absolute;
+
+    top:70px;
+    right:100px;
+
+    width:150px;
+    height:150px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #fffdd0,
+            #ffe8a3
+        );
+
+    box-shadow:
+        0 0 40px #fff7cc,
+        0 0 90px #fff7cc;
+
+}
+
+
+
+/* ==========================
+   SHOOTING STARS
+========================== */
+
+
+.shooting-star{
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 15px white;
+
+    animation:
+        shooting 6s linear infinite;
+
+}
+
+
+@keyframes shooting{
+
+0%{
+
+transform:
+translate(-200px,-200px);
+
+opacity:0;
+
+}
+
+
+15%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+transform:
+translate(120vw,80vh);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* ==========================
+   INTRO SCREEN
+========================== */
+
+
+#intro{
+
+height:100vh;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:20px;
+
+}
+
+
+#intro h1{
+
+font-size:4rem;
+
+color:#ffd166;
+
+text-shadow:
+0 0 20px #ffd166,
+0 0 50px white;
+
+}
+
+
+#intro p{
+
+font-size:1.3rem;
+
+margin-top:20px;
+
+}
+
+
+#countdown{
+
+margin-top:35px;
+
+font-size:8rem;
+
+font-weight:bold;
+
+color:#ffffff;
+
+text-shadow:
+0 0 20px white,
+0 0 60px #00ffff;
+
+animation:
+pulse 1s infinite;
+
+}
+
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.2);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+
+/* Mobile */
+
+@media(max-width:768px){
+
+#intro h1{
+
+font-size:2.5rem;
+
+}
+
+#countdown{
+
+font-size:5rem;
+
+}
+
+}
+
+
 </style>
+
+
 </head>
+
+
 <body>
-<div id="sky"><div class="moon"></div></div>
+
+
+<!-- =========================
+     BACKGROUND MUSIC
+========================= -->
+
+
+<audio
+id="birthdayMusic"
+autoplay
+loop>
+
+<source
+src="happy-birthday-instrumental.mp3"
+type="audio/mpeg">
+
+</audio>
+
+
+
+<!-- =========================
+     NIGHT SKY
+========================= -->
+
+
+<div id="sky">
+
+<div id="moon"></div>
+
+<div
+class="shooting-star"
+style="
+top:100px;
+left:-200px;
+animation-delay:2s;">
+</div>
+
+
+<div
+class="shooting-star"
+style="
+top:250px;
+left:-200px;
+animation-delay:7s;">
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+     INTRO
+========================= -->
+
 
 <div id="intro">
-<h1>Hey Aarya ❤️</h1>
-<p>Someone special has a surprise for you...</p>
-<div id="countdown">3</div>
+
+<h1>
+Hey Aarya ❤️
+</h1>
+
+
+<p>
+Someone special has created a universe just for you...
+</p>
+
+
+<div id="countdown">
+3
 </div>
 
-<div id="main" style="display:none;padding:40px">
-<h1>🌌 Happy Birthday Aarya ❤️</h1>
-<div id="daysCounter"></div>
 
-<div class="glass">
-<h2>✨ Constellation For Aarya ✨</h2>
-<div class="constellation">✦ A A R Y A ✦</div>
-<p>Tonight, the stars spell your name.</p>
 </div>
 
-<div class="glass">
-<h2>💖 100 Reasons I Love You</h2>
-<button onclick="showReason()">Show Reason</button>
-<h3 id="reasonNumber">Reason #1</h3>
-<p id="reasonText">Click the button ❤️</p>
+
+
+<!-- =========================
+     MAIN WEBSITE
+     (hidden initially)
+========================= -->
+
+
+<div id="main" style="display:none;">
+
+
+<!-- Part 2 continues here -->
+<!-- =========================
+     MAIN HERO SECTION
+========================= -->
+
+
+<section id="hero">
+
+<h1>
+🌌 Happy Birthday Aarya ❤️
+</h1>
+
+
+<p class="subtitle">
+Tonight the entire universe shines a little brighter because you were born.
+</p>
+
+
+<div id="daysCounter">
+
+❤️ Calculating our journey...
+
 </div>
 
-<div class="glass">
-<h2>💌 Letter For You</h2>
-<button onclick="showLetter()">Open Letter</button>
-<div id="letter" class="hidden"><p id="typedLetter"></p></div>
-</div>
+
+</section>
+
+
+
+<!-- =========================
+     AARYA CONSTELLATION
+========================= -->
+
+
+<section class="glass">
+
+<h2>
+✨ A Constellation Made Only For You ✨
+</h2>
+
+
+<p>
+The stars have written your name across the sky.
+</p>
+
+
+<div id="constellation">
+
+
+<div class="star-letter">A</div>
+
+<div class="star-letter">A</div>
+
+<div class="star-letter">R</div>
+
+<div class="star-letter">Y</div>
+
+<div class="star-letter">A</div>
+
+
 </div>
 
+
+<p class="constellation-text">
+Every star tells a story of us ❤️
+</p>
+
+
+</section>
+
+
+
+<!-- =========================
+     SECRET STAR MESSAGES
+========================= -->
+
+
+<section class="glass">
+
+
+<h2>
+⭐ Messages From The Stars
+</h2>
+
+
+<p>
+Touch the stars and discover little pieces of my heart.
+</p>
+
+
+<div class="message-stars">
+
+
+<div class="love-star"
+onclick="showMessage()">
+⭐
+</div>
+
+
+<div class="love-star"
+onclick="showMessage()">
+⭐
+</div>
+
+
+<div class="love-star"
+onclick="showMessage()">
+⭐
+</div>
+
+
+<div class="love-star"
+onclick="showMessage()">
+⭐
+</div>
+
+
+<div class="love-star"
+onclick="showMessage()">
+⭐
+</div>
+
+
+</div>
+
+
+<div id="starMessage">
+
+Click a star ✨
+
+</div>
+
+
+</section>
+
+
+
+<!-- =========================
+     STYLING FOR MAIN PAGE
+========================= -->
+
+
+<style>
+
+
+#hero{
+
+padding-top:120px;
+text-align:center;
+padding-left:20px;
+padding-right:20px;
+
+}
+
+
+#hero h1{
+
+font-size:4rem;
+
+color:#ffffff;
+
+text-shadow:
+0 0 20px white,
+0 0 50px #00ffff;
+
+}
+
+
+.subtitle{
+
+margin-top:20px;
+
+font-size:1.4rem;
+
+opacity:0.9;
+
+}
+
+
+#daysCounter{
+
+margin-top:30px;
+
+font-size:1.6rem;
+
+color:#ffd166;
+
+text-shadow:
+0 0 10px #ffd166;
+
+}
+
+
+
+/* Glass cards */
+
+
+.glass{
+
+width:90%;
+
+max-width:900px;
+
+margin:50px auto;
+
+padding:35px;
+
+background:
+rgba(255,255,255,0.08);
+
+border-radius:25px;
+
+backdrop-filter:blur(15px);
+
+box-shadow:
+0 0 40px rgba(255,255,255,0.15);
+
+text-align:center;
+
+}
+
+
+
+/* AARYA constellation */
+
+
+#constellation{
+
+display:flex;
+
+justify-content:center;
+
+gap:25px;
+
+margin-top:35px;
+
+flex-wrap:wrap;
+
+}
+
+
+.star-letter{
+
+font-size:4rem;
+
+color:#ffd166;
+
+text-shadow:
+0 0 10px white,
+0 0 25px #ffd166,
+0 0 50px #ffd166;
+
+animation:
+glow 2s infinite alternate;
+
+}
+
+
+@keyframes glow{
+
+from{
+
+transform:scale(1);
+
+opacity:0.8;
+
+}
+
+
+to{
+
+transform:scale(1.15);
+
+opacity:1;
+
+}
+
+}
+
+
+.constellation-text{
+
+margin-top:25px;
+
+font-size:1.2rem;
+
+color:#ffffff;
+
+}
+
+
+
+/* Clickable stars */
+
+
+.message-stars{
+
+display:flex;
+
+justify-content:center;
+
+gap:25px;
+
+margin:30px;
+
+}
+
+
+.love-star{
+
+font-size:3rem;
+
+cursor:pointer;
+
+transition:0.4s;
+
+}
+
+
+.love-star:hover{
+
+transform:
+scale(1.5)
+rotate(20deg);
+
+filter:
+drop-shadow(0 0 15px #ffd166);
+
+}
+
+
+#starMessage{
+
+font-size:1.3rem;
+
+color:#ffd166;
+
+min-height:50px;
+
+}
+
+
+@media(max-width:768px){
+
+
+#hero h1{
+
+font-size:2.5rem;
+
+}
+
+
+.star-letter{
+
+font-size:2.8rem;
+
+}
+
+
+.message-stars{
+
+gap:12px;
+
+}
+
+
+}
+
+</style>
+
+
+
+<!-- Part 3 continues here -->
+<!-- =========================
+     100 REASONS SECTION
+========================= -->
+
+<section class="glass">
+
+<h2>
+💖 100 Reasons Why I Love You 💖
+</h2>
+
+<p>
+Every click reveals another little piece of my heart.
+</p>
+
+<button class="magic-btn" onclick="nextReason()">
+Reveal A Reason ❤️
+</button>
+
+
+<div id="reasonBox">
+
+<h3 id="reasonNumber">
+Reason #1
+</h3>
+
+
+<p id="reasonText">
+
+Click the button and let the stars tell you why I love you ✨
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- =========================
+     LOVE LETTER
+========================= -->
+
+
+<section class="glass">
+
+
+<h2>
+💌 A Letter From My Heart
+</h2>
+
+
+<p>
+Open it when you are ready ❤️
+</p>
+
+
+<button class="magic-btn"
+onclick="openLetter()">
+
+Open My Letter 💌
+
+</button>
+
+
+
+<div id="letterContainer">
+
+<p id="typedLetter"></p>
+
+</div>
+
+
+</section>
+
+
+
+<!-- =========================
+     FOREVER MESSAGE
+========================= -->
+
+
+<section class="glass">
+
+
+<h2>
+🌹 Our Story Is Only Beginning
+</h2>
+
+
+<p class="forever">
+
+From the moment we met on <strong>13 May 2026</strong>,
+my world became brighter.
+
+Every laugh, every conversation,
+and every memory with you is a star
+that lights up my universe.
+
+No matter where life takes us,
+I will always be grateful for the day
+our paths crossed.
+
+❤️ Forever your biggest fan ❤️
+
+</p>
+
+
+</section>
+
+
+
+<!-- =========================
+     SECRET SURPRISE
+========================= -->
+
+
+<section class="glass">
+
+
+<h2>
+🎁 One Last Secret
+</h2>
+
+
+<p>
+There is one final message hidden for you...
+</p>
+
+
+<button class="magic-btn"
+onclick="openSecret()">
+
+Open The Secret ✨
+
+</button>
+
+
+
+<div id="secretMessage">
+
+❤️ I don't need a thousand stars in the sky,
+because I already found my brightest one:
+YOU, AARYA ❤️
+
+</div>
+
+
+</section>
+
+
+
+<!-- =========================
+     EXTRA STYLING
+========================= -->
+
+
+<style>
+
+
+.magic-btn {
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:40px;
+
+font-size:1rem;
+
+cursor:pointer;
+
+background:linear-gradient(
+45deg,
+#ff6ec4,
+#7873f5
+);
+
+color:white;
+
+margin-top:20px;
+
+transition:0.4s;
+
+box-shadow:
+0 0 20px #ff6ec4;
+
+}
+
+
+.magic-btn:hover {
+
+transform:
+scale(1.1);
+
+box-shadow:
+0 0 40px #ff6ec4;
+
+}
+
+
+/* Reasons */
+
+#reasonBox {
+
+margin-top:25px;
+
+min-height:120px;
+
+}
+
+
+#reasonNumber {
+
+color:#ffd166;
+
+font-size:1.5rem;
+
+}
+
+
+#reasonText {
+
+margin-top:15px;
+
+font-size:1.2rem;
+
+line-height:1.8;
+
+}
+
+
+
+/* Typewriter */
+
+#letterContainer {
+
+margin-top:25px;
+
+text-align:left;
+
+font-size:1.1rem;
+
+line-height:1.8;
+
+min-height:200px;
+
+white-space:pre-wrap;
+
+}
+
+
+/* Secret */
+
+#secretMessage {
+
+margin-top:25px;
+
+font-size:1.4rem;
+
+color:#ffd166;
+
+display:none;
+
+animation:
+fadeIn 2s;
+
+}
+
+
+/* Forever */
+
+.forever {
+
+font-size:1.2rem;
+
+line-height:1.9;
+
+color:#ffffff;
+
+}
+
+
+/* Animation */
+
+@keyframes fadeIn {
+
+from {
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to {
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+</style>
+
+
+
+<!-- Part 4 continues here -->
 <script>
-for(let i=0;i<300;i++){
-let s=document.createElement('div');
-s.className='star';
-s.style.left=Math.random()*100+'%';
-s.style.top=Math.random()*100+'%';
-document.getElementById('sky').appendChild(s);
+
+/* =========================
+   CREATE THE NIGHT SKY
+========================= */
+
+const sky = document.getElementById("sky");
+
+for(let i=0; i<500; i++){
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    const size = Math.random()*3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.left = Math.random()*100 + "%";
+    star.style.top = Math.random()*100 + "%";
+
+    star.style.animationDuration =
+    (Math.random()*3 + 2) + "s";
+
+    sky.appendChild(star);
+
 }
 
-let c=3;
-let t=setInterval(()=>{
-c--;
-if(c>0){document.getElementById('countdown').textContent=c;}
-else{
-clearInterval(t);
-intro.style.display='none';
-main.style.display='block';
-let start=new Date('2026-05-13');
-let days=Math.floor((new Date()-start)/(1000*60*60*24));
-daysCounter.innerHTML='❤️ '+days+' days since our story began on 13 May 2026 ❤️';
-}
+
+
+/* =========================
+   COUNTDOWN INTRO
+========================= */
+
+let number = 3;
+
+const countdown =
+document.getElementById("countdown");
+
+
+const timer = setInterval(() => {
+
+    number--;
+
+    if(number > 0){
+
+        countdown.innerHTML = number;
+
+    }
+
+    else{
+
+        clearInterval(timer);
+
+        document
+        .getElementById("intro")
+        .style.display = "none";
+
+
+        document
+        .getElementById("main")
+        .style.display = "block";
+
+
+        updateDays();
+
+
+        /* Start music */
+        const music =
+        document.getElementById("birthdayMusic");
+
+        music.play()
+        .catch(() => {
+            console.log(
+            "Browser blocked autoplay until interaction");
+        });
+
+    }
+
 },1000);
 
-const reasons=Array.from({length:100},(_,i)=>'Reason '+(i+1)+': Because you make my life brighter ❤️');
-let r=0;
-function showReason(){
-reasonNumber.innerText='Reason #'+(r+1);
-reasonText.innerText=reasons[r];
-r=(r+1)%100;
+
+
+/* =========================
+   DAYS SINCE WE MET
+========================= */
+
+function updateDays(){
+
+const firstDay =
+new Date("2026-05-13");
+
+const today =
+new Date();
+
+
+const difference =
+today - firstDay;
+
+
+const days =
+Math.floor(
+difference /
+(1000*60*60*24)
+);
+
+
+document
+.getElementById("daysCounter")
+.innerHTML =
+`❤️ ${days} days since our story began on 13 May 2026 ❤️`;
+
 }
 
-const letter=`Dear Aarya,
 
-Happy Birthday ❤️
 
-Thank you for bringing happiness into my life.
 
-Ever since 13 May 2026, every day has felt brighter.
+/* =========================
+   STAR MESSAGES
+========================= */
 
-Thank you for being exactly who you are.
 
-❤️`;
+const messages = [
 
-let started=false;
-function showLetter(){
-letter.classList?.remove;
-document.getElementById('letter').classList.remove('hidden');
-if(started)return;
-started=true;
-let i=0;
-let target=document.getElementById('typedLetter');
-let timer=setInterval(()=>{
-target.textContent+=letter.charAt(i++);
-if(i>=letter.length)clearInterval(timer);
-},35);
+"Your smile is my favorite sunrise ❤️",
+
+"Every moment with you is a beautiful memory ✨",
+
+"You make ordinary days feel magical 🌙",
+
+"I would choose you in every universe 🌌",
+
+"You are the most beautiful chapter of my life ❤️",
+
+"The stars are jealous of your shine ⭐",
+
+"Happy Birthday my Aarya 🎂"
+
+];
+
+
+function showMessage(){
+
+const random =
+Math.floor(
+Math.random() *
+messages.length
+);
+
+
+document
+.getElementById("starMessage")
+.innerHTML =
+messages[random];
+
 }
+
+
+
+
+
+/* =========================
+   100 REASONS
+========================= */
+
+
+const reasons = [];
+
+
+for(let i = 1; i <= 100; i++){
+
+reasons.push(
+`Reason ${i}: Because you make my world brighter ❤️`
+);
+
+}
+
+
+let currentReason = 0;
+
+
+function nextReason(){
+
+document
+.getElementById("reasonNumber")
+.innerHTML =
+`Reason #${currentReason+1}`;
+
+
+document
+.getElementById("reasonText")
+.innerHTML =
+reasons[currentReason];
+
+
+currentReason++;
+
+
+if(currentReason >= 100){
+
+currentReason = 0;
+
+}
+
+}
+
+
+
+
+
+/* =========================
+   TYPEWRITER LETTER
+========================= */
+
+
+const letter = `Dear Aarya ❤️,
+
+Happy Birthday my love.
+
+On 13 May 2026,
+a new star appeared in my universe —
+and that star was you.
+
+Thank you for every smile,
+every conversation,
+and every memory we have created.
+
+I don't know what the future holds,
+but I know I am grateful
+that I get to know someone as wonderful as you.
+
+May your birthday be filled with happiness,
+dreams, laughter and endless smiles.
+
+You are truly one of a kind.
+
+Happy Birthday Aarya.
+
+❤️ Forever and always ❤️`;
+
+
+let started = false;
+
+
+function openLetter(){
+
+const box =
+document.getElementById("typedLetter");
+
+
+if(started) return;
+
+
+started = true;
+
+
+let i = 0;
+
+
+const typing = setInterval(() => {
+
+
+box.innerHTML +=
+letter.charAt(i);
+
+
+i++;
+
+
+if(i >= letter.length){
+
+clearInterval(typing);
+
+}
+
+
+},40);
+
+
+}
+
+
+
+
+
+/* =========================
+   SECRET MESSAGE
+========================= */
+
+
+function openSecret(){
+
+document
+.getElementById("secretMessage")
+.style.display = "block";
+
+}
+
+
+
+
+
+/* =========================
+   FIREWORKS (BONUS)
+========================= */
+
+console.log(
+"🌌 Aarya's universe is alive ❤️"
+);
+
+
+
 </script>
+
+
+
+</div>
+
 </body>
+
 </html>
